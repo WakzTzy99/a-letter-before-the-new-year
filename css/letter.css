@@ -1,0 +1,137 @@
+#letter-scene {
+  display: block;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 48px 12px 24px;
+  background:
+    radial-gradient(circle at 50% 25%, rgba(201,130,145,.12), transparent 30%),
+    linear-gradient(145deg, #35101f, #4b1728 65%, #24101b);
+}
+
+.letter-shell {
+  position: relative;
+  width: min(760px, 100%);
+  min-height: calc(100vh - 72px);
+  margin: 0 auto;
+  padding-bottom: 38px;
+}
+
+.letter-paper {
+  position: relative;
+  min-height: min(850px, calc(100vh - 120px));
+  overflow: hidden;
+  margin: 0 auto;
+  padding: clamp(38px, 7vw, 70px) clamp(25px, 7vw, 74px) clamp(32px, 6vw, 58px);
+  border: 1px solid rgba(216,180,106,.38);
+  border-radius: 2px;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 50% 0, rgba(255,255,255,.78), transparent 28%),
+    linear-gradient(90deg, rgba(91,51,39,.025) 1px, transparent 1px),
+    linear-gradient(rgba(91,51,39,.018) 1px, transparent 1px),
+    radial-gradient(circle at 10% 5%, rgba(216,180,106,.09), transparent 22%),
+    radial-gradient(circle at 95% 95%, rgba(201,130,145,.07), transparent 20%),
+    #fff6e9;
+  background-size: 21px 21px, 21px 21px, auto, auto, auto;
+  box-shadow: 0 28px 80px rgba(24,7,16,.42), inset 0 0 70px rgba(161,119,79,.06);
+  opacity: 0;
+  transform: translateY(25px) scale(.97);
+  transition: opacity 1s var(--ease), transform 1.2s var(--ease);
+}
+
+.letter-paper::after {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  border: 1px solid rgba(155,112,80,.12);
+  pointer-events: none;
+}
+
+.letter-paper.visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.letter-rule {
+  width: 64px;
+  height: 1px;
+  margin: 0 auto 25px;
+  background: linear-gradient(90deg, transparent, rgba(155,112,80,.55), transparent);
+}
+
+.letter-content {
+  position: relative;
+  z-index: 2;
+  font-size: clamp(15px, 1.8vw, 17px);
+  line-height: 1.86;
+}
+
+.letter-content p {
+  margin: 0 0 1.18em;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity .85s ease, transform .85s var(--ease);
+}
+
+.letter-content p.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.letter-content .signature {
+  margin-top: 1.8em;
+  font-family: "Great Vibes", cursive;
+  font-size: clamp(24px, 4vw, 34px);
+  line-height: 1.25;
+  color: #6f3046;
+}
+
+.letter-content .signature strong {
+  display: block;
+  margin-top: 3px;
+  font-family: "Cormorant Garamond", serif;
+  font-size: .7em;
+  font-style: normal;
+  font-weight: 600;
+  letter-spacing: .08em;
+}
+
+.corner-flower {
+  position: absolute;
+  z-index: 1;
+  color: rgba(201,130,145,.24);
+  font-family: serif;
+  font-size: 72px;
+  line-height: 1;
+  transform: rotate(-18deg);
+  user-select: none;
+}
+
+.corner-flower-left { left: 14px; bottom: 12px; }
+.corner-flower-right { right: 14px; top: 10px; transform: rotate(162deg); }
+
+.letter-actions {
+  min-height: 82px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.letter-actions .primary-button[hidden] { display: none; }
+
+@media (max-width: 430px) {
+  #letter-scene { padding: 42px 8px 16px; }
+  .letter-shell { min-height: calc(100vh - 58px); }
+  .letter-paper {
+    min-height: 0;
+    padding: 34px 22px 42px;
+  }
+  .letter-content {
+    font-size: 15px;
+    line-height: 1.78;
+  }
+  .corner-flower { font-size: 52px; }
+  .letter-actions { flex-wrap: wrap; }
+}

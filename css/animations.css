@@ -1,0 +1,36 @@
+@keyframes envelope-float {
+  0%, 100% { transform: translateY(0) rotate(-.4deg); }
+  50% { transform: translateY(-10px) rotate(.4deg); }
+}
+
+@keyframes seal-glow {
+  0%, 100% { box-shadow: 0 8px 15px rgba(27,7,17,.38), 0 0 16px rgba(216,180,106,.07), inset 0 0 8px rgba(255,230,180,.12); }
+  50% { box-shadow: 0 10px 18px rgba(27,7,17,.42), 0 0 26px rgba(216,180,106,.18), inset 0 0 10px rgba(255,230,180,.16); }
+}
+
+@keyframes envelope-rise {
+  0% { transform: translateY(0) scale(.98); }
+  100% { transform: translateY(-16px) scale(1); }
+}
+
+@keyframes petal-fall {
+  0% { transform: translate3d(0, -5vh, 0) rotate(0deg); }
+  25% { transform: translate3d(var(--drift-a), 28vh, 0) rotate(100deg); }
+  50% { transform: translate3d(var(--drift-b), 55vh, 0) rotate(210deg); }
+  75% { transform: translate3d(var(--drift-c), 82vh, 0) rotate(310deg); }
+  100% { transform: translate3d(var(--drift-d), 112vh, 0) rotate(420deg); }
+}
+
+@keyframes music-bar {
+  0% { transform: scaleY(.35); opacity: .55; }
+  100% { transform: scaleY(1); opacity: 1; }
+}
+
+@keyframes twinkle {
+  0%, 100% { transform: scale(.7) rotate(0deg); opacity: .25; }
+  50% { transform: scale(1.15) rotate(18deg); opacity: .85; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .story-flower { animation: none !important; }
+}
